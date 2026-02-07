@@ -2,16 +2,12 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cwo6a46fev27j"
-path="res://.godot/imported/Forest.png-a8481bf0f6c70375a2c7eedded72b46f.ctex"
-metadata={
-"vram_texture": false
-}
+uid="uid://dlkrneverdquw"
+valid=false
 
 [deps]
 
 source_file="res://Sprites/ImgStructures/Forest.png"
-dest_files=["res://.godot/imported/Forest.png-a8481bf0f6c70375a2c7eedded72b46f.ctex"]
 
 [params]
 

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BiomeData" load_steps=5 format=3]
+
+[ext_resource type="Script" uid="uid://ejpq2x5b584f" path="res://Scripts/BiomeData.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://Sprites/biomes/sparse_jungle.png" id="2_icon"]
+[ext_resource type="Resource" path="res://Data/Resources/wood.tres" id="1_loot"]
+[ext_resource type="Resource" path="res://Data/Resources/wood.tres" id="2_loot"]
+
+
+[resource]
+script = ExtResource("1_script")
+biome_name = "SparseJungle"
+biome_image = ExtResource("2_icon")
+max_health = 35
+loot_table = Array[Resource]([ExtResource("1_loot"), ExtResource("2_loot")])
+total_resource_pool = 40
+hazard_dps = 1.5

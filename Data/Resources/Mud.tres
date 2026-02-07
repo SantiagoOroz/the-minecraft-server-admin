@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3]
+
+[ext_resource type="Script" uid="uid://d2tg8vqxpsp6o" path="res://Scripts/ItemData.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://Sprites/Items/Mud.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+display_name = "Mud"
+icon = ExtResource("2_icon")
+description = "New resource"
+stackable = true
+max_stack_size = 64
+base_value = 5

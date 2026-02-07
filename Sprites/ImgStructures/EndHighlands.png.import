@@ -2,16 +2,12 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cfoapyh7vlvf7"
-path="res://.godot/imported/EndHighlands.png-d35328376aadd281ff96957d66dab55f.ctex"
-metadata={
-"vram_texture": false
-}
+uid="uid://dt3i5myi31tko"
+valid=false
 
 [deps]
 
 source_file="res://Sprites/ImgStructures/EndHighlands.png"
-dest_files=["res://.godot/imported/EndHighlands.png-d35328376aadd281ff96957d66dab55f.ctex"]
 
 [params]
 

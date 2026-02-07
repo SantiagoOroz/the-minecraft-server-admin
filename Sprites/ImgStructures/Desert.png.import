@@ -2,16 +2,12 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cbbi251mg17qh"
-path="res://.godot/imported/Desert.png-4d347b7ef109532172eb9b2e32174bbd.ctex"
-metadata={
-"vram_texture": false
-}
+uid="uid://61earxe7nlvj"
+valid=false
 
 [deps]
 
 source_file="res://Sprites/ImgStructures/Desert.png"
-dest_files=["res://.godot/imported/Desert.png-4d347b7ef109532172eb9b2e32174bbd.ctex"]
 
 [params]
 

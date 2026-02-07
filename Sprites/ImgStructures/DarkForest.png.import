@@ -2,16 +2,12 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ba3w78aqd5n4k"
-path="res://.godot/imported/DarkForest.png-b7ebf2f58284d4f0bbbb1f8f139c1f2e.ctex"
-metadata={
-"vram_texture": false
-}
+uid="uid://ddcyalasir5rl"
+valid=false
 
 [deps]
 
 source_file="res://Sprites/ImgStructures/DarkForest.png"
-dest_files=["res://.godot/imported/DarkForest.png-b7ebf2f58284d4f0bbbb1f8f139c1f2e.ctex"]
 
 [params]
 

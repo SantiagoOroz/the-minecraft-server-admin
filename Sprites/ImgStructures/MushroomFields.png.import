@@ -2,16 +2,12 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cop46wfpcjkpx"
-path="res://.godot/imported/MushroomFields.png-985c24139ffbed25b92fb9f0b942576c.ctex"
-metadata={
-"vram_texture": false
-}
+uid="uid://b56iw2hfgvwmk"
+valid=false
 
 [deps]
 
 source_file="res://Sprites/ImgStructures/MushroomFields.png"
-dest_files=["res://.godot/imported/MushroomFields.png-985c24139ffbed25b92fb9f0b942576c.ctex"]
 
 [params]
 

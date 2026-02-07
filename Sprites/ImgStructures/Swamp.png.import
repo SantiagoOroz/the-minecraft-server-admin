@@ -2,16 +2,12 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c87m2u0kk2o42"
-path="res://.godot/imported/Swamp.png-f66be55374d42722db50419def0dee16.ctex"
-metadata={
-"vram_texture": false
-}
+uid="uid://dafstmdne06dr"
+valid=false
 
 [deps]
 
 source_file="res://Sprites/ImgStructures/Swamp.png"
-dest_files=["res://.godot/imported/Swamp.png-f66be55374d42722db50419def0dee16.ctex"]
 
 [params]
 

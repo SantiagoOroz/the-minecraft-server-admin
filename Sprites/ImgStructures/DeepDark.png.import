@@ -2,16 +2,12 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c4v8quysnanax"
-path="res://.godot/imported/DeepDark.png-1f38434cba68008d6dba4b7f7e3e00b3.ctex"
-metadata={
-"vram_texture": false
-}
+uid="uid://bydfav4nsp1ac"
+valid=false
 
 [deps]
 
 source_file="res://Sprites/ImgStructures/DeepDark.png"
-dest_files=["res://.godot/imported/DeepDark.png-1f38434cba68008d6dba4b7f7e3e00b3.ctex"]
 
 [params]
 

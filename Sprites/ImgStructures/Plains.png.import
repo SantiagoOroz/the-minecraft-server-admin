@@ -2,16 +2,12 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d2c2w5bg6dwuu"
-path="res://.godot/imported/Plains.png-0a53b56a0d68df3e938d3455ac62c84a.ctex"
-metadata={
-"vram_texture": false
-}
+uid="uid://dkp03tmtiteyy"
+valid=false
 
 [deps]
 
 source_file="res://Sprites/ImgStructures/Plains.png"
-dest_files=["res://.godot/imported/Plains.png-0a53b56a0d68df3e938d3455ac62c84a.ctex"]
 
 [params]
 

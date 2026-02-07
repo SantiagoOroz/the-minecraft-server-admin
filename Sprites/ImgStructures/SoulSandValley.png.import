@@ -2,16 +2,12 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://kbywtrnr23e0"
-path="res://.godot/imported/SoulSandValley.png-5a0f13788d33f1cb9276f0d1214a10d6.ctex"
-metadata={
-"vram_texture": false
-}
+uid="uid://dxbyq34j2gijp"
+valid=false
 
 [deps]
 
 source_file="res://Sprites/ImgStructures/SoulSandValley.png"
-dest_files=["res://.godot/imported/SoulSandValley.png-5a0f13788d33f1cb9276f0d1214a10d6.ctex"]
 
 [params]
 

@@ -16,7 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://dol06llltjnm5" path="res://Sprites/UIStyle/withouttitleinventorybackground.png" id="11_j2gl1"]
 [ext_resource type="Resource" path="res://Data/Biomes/Desert.tres" id="12_0hwcy"]
 [ext_resource type="PackedScene" uid="uid://b146t7se7si2d" path="res://Scenes/BuldingRow.tscn" id="14_eh46d"]
-[ext_resource type="Resource" path="res://Data/Biomes/Cave.tres" id="14_y2kyv"]
+[ext_resource type="Resource" path="res://Data/Biomes/DeepDark.tres" id="14_y2kyv"]
 [ext_resource type="Resource" path="res://Data/Biomes/Swamp.tres" id="15_7ifpd"]
 [ext_resource type="Script" uid="uid://bkrcwkmsou7fg" path="res://Scripts/BuildingData.gd" id="16_hyinc"]
 [ext_resource type="PackedScene" uid="uid://y0xstrwwmio4" path="res://Scenes/PartyMemberRow.tscn" id="17_5s36o"]
