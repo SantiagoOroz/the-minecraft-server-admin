@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cnmonhvj8a21" path="res://Scripts/Data/PartyMemberData.gd" id="1_1gvyy"]
 [ext_resource type="Texture2D" uid="uid://ls746kung532" path="res://Sprites/Items/ironingot.png" id="1_fxved"]
-[ext_resource type="Texture2D" uid="uid://cqy44rkmanhts" path="res://Sprites/faces/00109.png" id="2_78ryh"]
+[ext_resource type="Texture2D" uid="uid://dlogo7xxvy38t" path="res://Sprites/faces/00109.png" id="2_78ryh"]
 [ext_resource type="Resource" uid="uid://bgavbj6n06yu6" path="res://Data/Resources/stick.tres" id="3_xitc2"]
 
 [resource]

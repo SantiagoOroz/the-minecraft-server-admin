@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BuildingStage" load_steps=6 format=3]
+
+[ext_resource type="Script" uid="uid://dq2paxtb5o5dq" path="res://Scripts/BuildingStage.gd" id="1_stage_script"]
+[ext_resource type="Resource" path="res://Data/Resources/wood.tres" id="2_wood"]
+[ext_resource type="Resource" path="res://Data/Resources/leather.tres" id="3_leather"]
+[ext_resource type="Resource" path="res://Data/Resources/Book.tres" id="4_book"]
+[ext_resource type="Texture2D" path="res://Sprites/Items/book.png" id="5_icon"]
+
+[resource]
+script = ExtResource("1_stage_script")
+stage_name = "Library"
+icon = ExtResource("5_icon")
+construction_cost = {
+ExtResource("2_wood"): 200,
+ExtResource("3_leather"): 50
+}
+output_item = ExtResource("4_book")
+output_amount = 1
+production_interval = 20.0

@@ -9,15 +9,15 @@
 [ext_resource type="Resource" uid="uid://bxv1vkacxwa3y" path="res://Data/Resources/stone.tres" id="6_eh46d"]
 [ext_resource type="Resource" uid="uid://tuoqv73ebnhj" path="res://Data/Resources/leather.tres" id="7_5s36o"]
 [ext_resource type="Resource" uid="uid://dgcix8qmcb4m1" path="res://Data/Resources/coal.tres" id="8_y2kyv"]
-[ext_resource type="Resource" uid="uid://wfh5ldgpkl7i" path="res://Data/Structures/BonusChest.tres" id="9_7ifpd"]
+[ext_resource type="Resource" uid="uid://wfh5ldgpkl7i" path="res://Data/Biomes/BonusChest.tres" id="9_7ifpd"]
 [ext_resource type="Resource" uid="uid://dbphm0qc8rim8" path="res://Data/Resources/torch.tres" id="10_0hwcy"]
 [ext_resource type="PackedScene" uid="uid://cywfbmt88s8x1" path="res://Scenes/SkelButton.tscn" id="10_hyinc"]
-[ext_resource type="Script" uid="uid://dyfmkwxdrx863" path="res://Scripts/StructureData.gd" id="10_qecx7"]
+[ext_resource type="Script" uid="uid://ejpq2x5b584f" path="res://Scripts/BiomeData.gd" id="10_qecx7"]
 [ext_resource type="Texture2D" uid="uid://dol06llltjnm5" path="res://Sprites/UIStyle/withouttitleinventorybackground.png" id="11_j2gl1"]
-[ext_resource type="Resource" uid="uid://8vi2gqo7qs1y" path="res://Data/Structures/ThePlains.tres" id="12_0hwcy"]
+[ext_resource type="Resource" uid="uid://8vi2gqo7qs1y" path="res://Data/Biomes/ThePlains.tres" id="12_0hwcy"]
 [ext_resource type="PackedScene" uid="uid://b146t7se7si2d" path="res://Scenes/BuldingRow.tscn" id="14_eh46d"]
-[ext_resource type="Resource" uid="uid://bhxxlv4x6e7f8" path="res://Data/Structures/Cave.tres" id="14_y2kyv"]
-[ext_resource type="Resource" uid="uid://p5en4wapeo1i" path="res://Data/Structures/Swamp.tres" id="15_7ifpd"]
+[ext_resource type="Resource" uid="uid://bhxxlv4x6e7f8" path="res://Data/Biomes/Cave.tres" id="14_y2kyv"]
+[ext_resource type="Resource" uid="uid://p5en4wapeo1i" path="res://Data/Biomes/Swamp.tres" id="15_7ifpd"]
 [ext_resource type="Script" uid="uid://bkrcwkmsou7fg" path="res://Scripts/BuildingData.gd" id="16_hyinc"]
 [ext_resource type="PackedScene" uid="uid://y0xstrwwmio4" path="res://Scenes/PartyMemberRow.tscn" id="17_5s36o"]
 [ext_resource type="Resource" uid="uid://cdvihisl7kq27" path="res://Data/Buildings/AnimalFarm.tres" id="17_j2gl1"]
@@ -42,8 +42,8 @@ script = ExtResource("1_8oijl")
 resource_row_scene = ExtResource("2_4ed32")
 slot_scene = ExtResource("2_8oijl")
 game_items = Array[ExtResource("3_us4cf")]([ExtResource("4_qecx7"), ExtResource("5_0hwcy"), ExtResource("6_eh46d"), ExtResource("7_5s36o"), ExtResource("8_y2kyv"), ExtResource("10_0hwcy")])
-available_structures = Array[ExtResource("10_qecx7")]([ExtResource("9_7ifpd"), ExtResource("12_0hwcy"), ExtResource("14_y2kyv"), ExtResource("15_7ifpd")])
-starting_structure = ExtResource("9_7ifpd")
+available_biomes = Array[ExtResource("10_qecx7")]([ExtResource("9_7ifpd"), ExtResource("12_0hwcy"), ExtResource("14_y2kyv"), ExtResource("15_7ifpd")])
+starting_biome = ExtResource("9_7ifpd")
 building_list = Array[ExtResource("16_hyinc")]([ExtResource("17_j2gl1")])
 building_row_scene = ExtResource("14_eh46d")
 party_members_list = Array[ExtResource("19_pscy6")]([ExtResource("20_swsqv"), ExtResource("21_te0py"), ExtResource("22_b5gsg"), ExtResource("23_1ur5j")])
@@ -117,7 +117,7 @@ layout_mode = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="StructureHealthBar" type="ProgressBar" parent="MainLayout/UpperColumns/WorldPanel/WorldContent"]
+[node name="BiomeHealthBar" type="ProgressBar" parent="MainLayout/UpperColumns/WorldPanel/WorldContent"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_styles/fill = SubResource("StyleBoxFlat_m61ox")

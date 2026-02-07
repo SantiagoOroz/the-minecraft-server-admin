@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ItemData" load_steps=5 format=3]
 
 [ext_resource type="Script" uid="uid://d2tg8vqxpsp6o" path="res://Scripts/ItemData.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://Sprites/Items/coal.png" id="1_icon"]
+[ext_resource type="Texture2D" path="res://Sprites/Items/Netherite_Ingot_JE1_BE2.png" id="1_icon"]
 [ext_resource type="Resource" path="res://Data/Resources/GoldIngot.tres" id="2_gold"]
 [ext_resource type="Resource" path="res://Data/Resources/NetheriteScrap.tres" id="3_scrap"]
 

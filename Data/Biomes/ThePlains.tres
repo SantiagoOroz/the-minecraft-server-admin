@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BiomeData" load_steps=5 format=3 uid="uid://8vi2gqo7qs1y"]
+
+[ext_resource type="Script" uid="uid://d2tg8vqxpsp6o" path="res://Scripts/ItemData.gd" id="1_item_script"]
+[ext_resource type="Script" uid="uid://ejpq2x5b584f" path="res://Scripts/BiomeData.gd" id="2_struct_script"]
+[ext_resource type="Resource" path="res://Data/Resources/wood.tres" id="3_wood"]
+[ext_resource type="Texture2D" path="res://Sprites/ImgStructures/ThePlains.png" id="5_icon"]
+
+[resource]
+script = ExtResource("2_struct_script")
+biome_name = "The Plains"
+biome_image = ExtResource("5_icon")
+max_health = 20
+loot_table = Array[ExtResource("1_item_script")]([ExtResource("3_wood")])
+total_resource_pool = 10
+hazard_dps = 1.0

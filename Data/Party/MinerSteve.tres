@@ -1,16 +1,20 @@
-[gd_resource type="Resource" script_class="PartyMemberData" load_steps=5 format=3 uid="uid://dkuwdcrx6um6"]
+[gd_resource type="Resource" script_class="PartyMemberData" load_steps=5 format=3]
 
-[ext_resource type="Texture2D" uid="uid://d5rxwh8f6a7k" path="res://Sprites/UIStyle/hand.png" id="1_2hmq0"]
-[ext_resource type="Texture2D" uid="uid://cqy44rkmanhts" path="res://Sprites/faces/00109.png" id="2_jyiyb"]
-[ext_resource type="Script" uid="uid://cnmonhvj8a21" path="res://Scripts/Data/PartyMemberData.gd" id="3_2hmq0"]
-[ext_resource type="Resource" uid="uid://tuoqv73ebnhj" path="res://Data/Resources/leather.tres" id="3_jyiyb"]
+[ext_resource type="Script" uid="uid://cnmonhvj8a21" path="res://Scripts/Data/PartyMemberData.gd" id="1_party_script"]
+[ext_resource type="Texture2D" path="res://Sprites/faces/00109.png" id="2_face"]
+[ext_resource type="Resource" path="res://Data/Resources/leather.tres" id="3_leather"]
 
 [resource]
-script = ExtResource("3_2hmq0")
-face_icon = ExtResource("2_jyiyb")
-equipment_icons = Array[Texture2D]([ExtResource("1_2hmq0")])
+script = ExtResource("1_party_script")
+member_name = "Miner Steve"
+role_description = "Basic Helper"
+face_icon = ExtResource("2_face")
+equipment_icons = Array[Texture2D]([])
+is_hired = false
 hire_cost = {
-ExtResource("3_jyiyb"): 1
+ExtResource("3_leather"): 10
 }
 dps_bonus = 1.0
-metadata/_custom_type_script = "uid://cnmonhvj8a21"
+defense_bonus = 0.0
+double_loot_chance = 0.0
+death_save_chance = 0.0

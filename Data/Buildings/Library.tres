@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BuildingData" load_steps=4 format=3]
+
+[ext_resource type="Script" uid="uid://bkrcwkmsou7fg" path="res://Scripts/BuildingData.gd" id="1_data_script"]
+[ext_resource type="Script" uid="uid://dq2paxtb5o5dq" path="res://Scripts/BuildingStage.gd" id="2_stage_script"]
+[ext_resource type="Resource" path="res://Data/Buildings/LibraryStage1.tres" id="3_stage1"]
+
+[resource]
+script = ExtResource("1_data_script")
+id = "library"
+description = "Place for knowledge. Produces Books."
+stages = Array[ExtResource("2_stage_script")]([ExtResource("3_stage1")])

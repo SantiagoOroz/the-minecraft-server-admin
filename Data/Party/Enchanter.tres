@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="PartyMemberData" load_steps=5 format=3]
+
+[ext_resource type="Script" uid="uid://cnmonhvj8a21" path="res://Scripts/Data/PartyMemberData.gd" id="1_party_script"]
+[ext_resource type="Texture2D" path="res://Sprites/faces/00109.png" id="2_face"]
+[ext_resource type="Resource" path="res://Data/Resources/EnchantedBook.tres" id="3_ebook"]
+[ext_resource type="Resource" path="res://Data/Resources/Diamond.tres" id="4_diamond"]
+
+[resource]
+script = ExtResource("1_party_script")
+member_name = "Enchanter"
+role_description = "Loot Specialist"
+face_icon = ExtResource("2_face")
+equipment_icons = Array[Texture2D]([])
+is_hired = false
+hire_cost = {
+ExtResource("3_ebook"): 5,
+ExtResource("4_diamond"): 5
+}
+dps_bonus = 5.0
+defense_bonus = 5.0
+double_loot_chance = 0.25
+death_save_chance = 0.0

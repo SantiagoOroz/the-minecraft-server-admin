@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BuildingStage" load_steps=5 format=3]
+
+[ext_resource type="Script" uid="uid://dq2paxtb5o5dq" path="res://Scripts/BuildingStage.gd" id="1_stage_script"]
+[ext_resource type="Resource" path="res://Data/Resources/stone.tres" id="2_cobble"]
+[ext_resource type="Resource" path="res://Data/Resources/RottenFlesh.tres" id="3_flesh"]
+[ext_resource type="Texture2D" path="res://Sprites/Items/rotten_flesh.png" id="4_icon"]
+
+[resource]
+script = ExtResource("1_stage_script")
+stage_name = "Mob Grinder"
+icon = ExtResource("4_icon")
+construction_cost = {
+ExtResource("2_cobble"): 500
+}
+output_item = ExtResource("3_flesh")
+output_amount = 1
+production_interval = 8.0

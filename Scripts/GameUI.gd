@@ -7,8 +7,8 @@ extends Control
 
 @export_group("Game Data")
 @export var game_items: Array[ItemData] = []
-@export var available_structures: Array[StructureData] = []
-@export var starting_structure: StructureData
+@export var available_biomes: Array[BiomeData] = []
+@export var starting_biome: BiomeData
 @export_group("Buildings Data")
 @export var building_list: Array[BuildingData] = [] # Arrastra tus .tres aquí (LumberMill.tres)
 @export var building_row_scene: PackedScene # Arrastra BuildingRow.tscn
@@ -23,7 +23,7 @@ extends Control
 # --- REFERENCIAS UI (Nombres Únicos %) ---
 @onready var location_name_label = %LocationNameLabel
 @onready var location_image = %LocationImage
-@onready var health_bar = %StructureHealthBar
+@onready var health_bar = %BiomeHealthBar
 @onready var btn_loot = %Btn_Loot 
 @onready var durability_bar = %DurabilityBar
 @onready var btn_flee = %Btn_Flee
@@ -40,7 +40,7 @@ extends Control
 @onready var day_label = %DayLabel # Referencia al Label del número (Nombre Único)
 
 # --- VARIABLES DE ESTADO ---
-var current_structure_data: StructureData
+var current_biome_data: BiomeData
 var current_health: int = 0
 var current_durability: float = 0.0
 var current_hazard_dps: float = 0.0
@@ -66,7 +66,7 @@ func _ready():
 	# --- DYNAMIC RESOURCE LOADING ---
 	# Load all resources from Data folders to ensure new content appears without manual assignment
 	_merge_resources(game_items, _load_resources_from_dir("res://Data/Resources"))
-	_merge_resources(available_structures, _load_resources_from_dir("res://Data/Structures"))
+	_merge_resources(available_biomes, _load_resources_from_dir("res://Data/Biomes"))
 	_merge_resources(building_list, _load_resources_from_dir("res://Data/Buildings"))
 	_merge_resources(party_members_list, _load_resources_from_dir("res://Data/Party"))
 
@@ -77,12 +77,12 @@ func _ready():
 		add_resource_row(item)
 	
 	# 3. Arrancar el juego
-	if starting_structure:
-		load_structure(starting_structure)
-	elif available_structures.size() > 0:
-		spawn_next_structure()
+	if starting_biome:
+		load_biome(starting_biome)
+	elif available_biomes.size() > 0:
+		spawn_next_biome()
 	else:
-		game_log.text = ">> WARNING: No starting structure or available structures defined.\n"
+		game_log.text = ">> WARNING: No starting biome or available biomes defined.\n"
 	
 	# NUEVO: Inicializar edificios
 	for building_data in building_list:
@@ -121,7 +121,7 @@ func _process(delta: float) -> void:
 		
 		# 2. EFECTO DPS (Daño automático a la estructura)
 		if total_party_dps > 0:
-			# Para no spammear la función damage_structure cada frame con números decimales,
+			# Para no spammear la función damage_biome cada frame con números decimales,
 			# usamos el acumulador de daño directamente aquí o llamamos a damage con int.
 			# Opción limpia: Acumular daño interno y soltarlo cuando sea >= 1
 			_apply_passive_damage(delta)
@@ -133,8 +133,8 @@ func _process(delta: float) -> void:
 #       CORE LOOP: ESTRUCTURA Y COMBATE
 # ==========================================================
 
-func load_structure(data: StructureData):
-	current_structure_data = data
+func load_biome(data: BiomeData):
+	current_biome_data = data
 	current_health = data.max_health
 	
 	is_expedition_active = true
@@ -145,8 +145,8 @@ func load_structure(data: StructureData):
 	var pool_size = max(1, data.total_resource_pool)
 	damage_cost_per_resource = float(data.max_health) / float(pool_size)
 	
-	location_name_label.text = data.structure_name
-	location_image.texture = data.structure_image
+	location_name_label.text = data.biome_name
+	location_image.texture = data.biome_image
 	
 	health_bar.max_value = data.max_health
 	health_bar.value = current_health
@@ -160,9 +160,9 @@ func load_structure(data: StructureData):
 	btn_flee.visible = true
 	btn_flee.disabled = false
 	
-	game_log.text = ">> DEPLOYED: " + data.structure_name + " (Hazard: " + str(current_hazard_dps) + "/s)\n" + game_log.text
+	game_log.text = ">> DEPLOYED: " + data.biome_name + " (Hazard: " + str(current_hazard_dps) + "/s)\n" + game_log.text
 
-func damage_structure(damage_amount: int):
+func damage_biome(damage_amount: int):
 	if not is_expedition_active: return
 
 	current_health -= damage_amount
@@ -174,11 +174,11 @@ func damage_structure(damage_amount: int):
 		give_loot_reward()
 		
 	if current_health <= 0:
-		conquer_structure()
+		conquer_biome()
 
 func give_loot_reward():
-	if current_structure_data.loot_table.size() > 0:
-		var item_data = current_structure_data.loot_table.pick_random()
+	if current_biome_data.loot_table.size() > 0:
+		var item_data = current_biome_data.loot_table.pick_random()
 		
 		# Lógica de Duplicación (Party Luck)
 		var final_amount = 1
@@ -192,9 +192,9 @@ func give_loot_reward():
 #       RESOLUCIÓN: CONQUISTAR vs HUIR vs MORIR
 # ==========================================================
 
-func conquer_structure():
+func conquer_biome():
 	is_expedition_active = false
-	game_log.text = ">> CONQUEST! Structure destroyed. 100% Loot secured.\n" + game_log.text
+	game_log.text = ">> CONQUEST! Biome conquered. 100% Loot secured.\n" + game_log.text
 	bank_items(expedition_inventory)
 	finish_expedition_sequence()
 
@@ -231,7 +231,7 @@ func finish_expedition_sequence():
 	location_name_label.text = "Returning to base..."
 	if wait_base!=0:
 		await get_tree().create_timer(wait_base).timeout
-	spawn_next_structure()
+	spawn_next_biome()
 
 # ==========================================================
 #       SISTEMA DE BANCO (TRANSFERENCIA)
@@ -247,13 +247,13 @@ func bank_items(items_to_bank: Dictionary):
 		else:
 			printerr("ERROR: Item " + item_name + " not found in global DB.")
 
-func spawn_next_structure():
-	if available_structures.size() > 0:
-		var next_struct = available_structures.pick_random()
-		load_structure(next_struct)
+func spawn_next_biome():
+	if available_biomes.size() > 0:
+		var next_struct = available_biomes.pick_random()
+		load_biome(next_struct)
 	else:
-		if starting_structure:
-			load_structure(starting_structure)
+		if starting_biome:
+			load_biome(starting_biome)
 
 # ==========================================================
 #       UI HELPERS & SEÑALES
@@ -294,7 +294,7 @@ func get_item_icon(search_name: String) -> Texture2D:
 	return item.icon if item else null
 
 func _on_btn_loot_action_triggered():
-	damage_structure(1)
+	damage_biome(1)
 
 # Función simple que solo actualiza el texto
 func _update_day_ui(new_day: int):
@@ -335,7 +335,7 @@ func _apply_passive_damage(delta: float):
 	if _passive_dmg_accumulator >= 1.0:
 		var damage_to_apply = int(_passive_dmg_accumulator)
 		_passive_dmg_accumulator -= damage_to_apply
-		damage_structure(damage_to_apply)
+		damage_biome(damage_to_apply)
 		
 # Modificamos la muerte para la SALVACIÓN
 func attempt_death_or_save():

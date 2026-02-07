@@ -11,9 +11,9 @@ script = ExtResource("1_stage_script")
 stage_name = "Gold Mine"
 icon = ExtResource("5_icon")
 construction_cost = {
-ExtResource("2_wood"): 100,
-ExtResource("3_stone"): 50
+ExtResource("2_wood"): 200,
+ExtResource("3_stone"): 100
 }
 output_item = ExtResource("4_gold")
 output_amount = 1
-production_interval = 10.0
+production_interval = 30.0

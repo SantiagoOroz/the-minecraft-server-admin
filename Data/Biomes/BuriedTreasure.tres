@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BiomeData" load_steps=8 format=3 uid="uid://w6c7jd4gy1cp"]
+
+[ext_resource type="Script" uid="uid://d2tg8vqxpsp6o" path="res://Scripts/ItemData.gd" id="1_yb2th"]
+[ext_resource type="Resource" uid="uid://o6jrvgafgfqy" path="res://Data/Resources/IronIngot.tres" id="2_qukgh"]
+[ext_resource type="Resource" uid="uid://dgcix8qmcb4m1" path="res://Data/Resources/coal.tres" id="3_cu6jd"]
+[ext_resource type="Resource" uid="uid://bimmfvfiub1pa" path="res://Data/Resources/Redstone.tres" id="4_75pjy"]
+[ext_resource type="Resource" uid="uid://bxv1vkacxwa3y" path="res://Data/Resources/stone.tres" id="5_uofs2"]
+[ext_resource type="Script" uid="uid://ejpq2x5b584f" path="res://Scripts/BiomeData.gd" id="6_747xf"]
+[ext_resource type="Texture2D" uid="uid://uoapadpv20u4" path="res://Sprites/ImgStructures/Gemini_Generated_Image_4wes74wes74wes74.png" id="7_kei0d"]
+
+[resource]
+script = ExtResource("6_747xf")
+biome_name = "Buried Treasure"
+biome_image = ExtResource("7_kei0d")
+loot_table = Array[ExtResource("1_yb2th")]([ExtResource("2_qukgh"), ExtResource("3_cu6jd"), ExtResource("4_75pjy"), ExtResource("2_qukgh"), ExtResource("5_uofs2")])
+metadata/_custom_type_script = "uid://ejpq2x5b584f"
