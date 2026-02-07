@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BuildingStage" load_steps=6 format=3]
 
-[ext_resource type="Script" uid="dq2paxtb5o5dq" path="res://Scripts/BuildingStage.gd" id="1_stage_script"]
+[ext_resource type="Script" uid="uid://dq2paxtb5o5dq" path="res://Scripts/BuildingStage.gd" id="1_stage_script"]
 [ext_resource type="Resource" path="res://Data/Resources/stone.tres" id="2_cobble"]
 [ext_resource type="Resource" path="res://Data/Resources/BlazeRod.tres" id="3_rod"]
 [ext_resource type="Resource" path="res://Data/Resources/Potion.tres" id="4_potion"]

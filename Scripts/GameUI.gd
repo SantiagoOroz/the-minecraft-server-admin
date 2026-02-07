@@ -65,10 +65,10 @@ var _passive_dmg_accumulator: float = 0.0
 func _ready():
 	# --- DYNAMIC RESOURCE LOADING ---
 	# Load all resources from Data folders to ensure new content appears without manual assignment
-	_merge_resources(game_items, _load_resources_from_dir("res://Data/Resources"))
-	_merge_resources(available_biomes, _load_resources_from_dir("res://Data/Biomes"))
-	_merge_resources(building_list, _load_resources_from_dir("res://Data/Buildings"))
-	_merge_resources(party_members_list, _load_resources_from_dir("res://Data/Party"))
+	_merge_resources(game_items, _load_resources_from_dir("res://Data/Resources"), ItemData)
+	_merge_resources(available_biomes, _load_resources_from_dir("res://Data/Biomes"), BiomeData)
+	_merge_resources(building_list, _load_resources_from_dir("res://Data/Buildings"), BuildingData)
+	_merge_resources(party_members_list, _load_resources_from_dir("res://Data/Party"), PartyMemberData)
 
 	# 1. Inicializar UI Global (Lista de Recursos)
 	# Generamos una fila por cada item definido en game_items.
@@ -377,7 +377,8 @@ func _load_resources_from_dir(path: String) -> Array:
 			file_name = dir.get_next()
 	return res_array
 
-func _merge_resources(target_array: Array, new_resources: Array):
+func _merge_resources(target_array: Array, new_resources: Array, type_class):
 	for res in new_resources:
-		if not target_array.has(res):
-			target_array.append(res)
+		if is_instance_of(res, type_class):
+			if not target_array.has(res):
+				target_array.append(res)
