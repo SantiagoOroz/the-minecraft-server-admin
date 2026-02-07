@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PartyMemberData" load_steps=5 format=3 uid="uid://churljqolguoc"]
+
+[ext_resource type="Script" uid="uid://cnmonhvj8a21" path="res://Scripts/Data/PartyMemberData.gd" id="1_fhflt"]
+[ext_resource type="Texture2D" uid="uid://hbcqnk6akdmt" path="res://Sprites/Items/torch.png" id="1_ky072"]
+[ext_resource type="Texture2D" uid="uid://cqy44rkmanhts" path="res://Sprites/faces/00109.png" id="2_8oqoy"]
+[ext_resource type="Resource" uid="uid://dbphm0qc8rim8" path="res://Data/Resources/torch.tres" id="3_4o2kv"]
+
+[resource]
+script = ExtResource("1_fhflt")
+member_name = "Colegpt"
+role_description = "Eficiency"
+face_icon = ExtResource("2_8oqoy")
+equipment_icons = Array[Texture2D]([ExtResource("1_ky072")])
+hire_cost = {
+ExtResource("3_4o2kv"): 1
+}
+double_loot_chance = 0.9
+metadata/_custom_type_script = "uid://cnmonhvj8a21"

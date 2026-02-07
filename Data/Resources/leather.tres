@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://tuoqv73ebnhj"]
+
+[ext_resource type="Texture2D" uid="uid://bnbpql4klouow" path="res://Sprites/Items/leather.png" id="1_8dtkd"]
+[ext_resource type="Script" uid="uid://d2tg8vqxpsp6o" path="res://Scripts/ItemData.gd" id="1_vo8ba"]
+
+[resource]
+script = ExtResource("1_vo8ba")
+display_name = "Leather"
+icon = ExtResource("1_8dtkd")
+amount = 0
+rate = 0
+metadata/_custom_type_script = "uid://d2tg8vqxpsp6o"

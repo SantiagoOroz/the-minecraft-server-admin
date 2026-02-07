@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://dduygv4fgorfn"]
+
+[ext_resource type="Texture2D" uid="uid://b41m0r5s4jon3" path="res://Sprites/UIStyle/HD-wallpaper-video-game-minecraft-brickwall.jpg" id="1_1hu1m"]
+
+[sub_resource type="Theme" id="Theme_1hu1m"]
+
+[node name="TextureRect" type="TextureRect"]
+offset_left = -9.0
+offset_top = -10.0
+offset_right = 1156.0
+offset_bottom = 653.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = SubResource("Theme_1hu1m")
+texture = ExtResource("1_1hu1m")
+stretch_mode = 6

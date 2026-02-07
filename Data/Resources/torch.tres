@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=5 format=3 uid="uid://dbphm0qc8rim8"]
+
+[ext_resource type="Resource" uid="uid://bgavbj6n06yu6" path="res://Data/Resources/stick.tres" id="1_0cr42"]
+[ext_resource type="Script" uid="uid://d2tg8vqxpsp6o" path="res://Scripts/ItemData.gd" id="1_f0h1l"]
+[ext_resource type="Texture2D" uid="uid://domoot2j6astp" path="res://Sprites/Items/torch2.png" id="1_q1ucf"]
+[ext_resource type="Resource" uid="uid://dgcix8qmcb4m1" path="res://Data/Resources/coal.tres" id="2_i6bwa"]
+
+[resource]
+script = ExtResource("1_f0h1l")
+display_name = "Torchs"
+icon = ExtResource("1_q1ucf")
+amount = 0
+rate = 0
+crafting_recipe = {
+ExtResource("1_0cr42"): 2,
+ExtResource("2_i6bwa"): 1
+}
+craft_output_amount = 1
+metadata/_custom_type_script = "uid://d2tg8vqxpsp6o"

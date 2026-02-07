@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://cncee00s0q8j6"]
+
+[ext_resource type="Texture2D" uid="uid://jbu2yfq5ppgt" path="res://Sprites/Items/diamond.png" id="1_0hj5i"]
+[ext_resource type="Script" uid="uid://d2tg8vqxpsp6o" path="res://Scripts/ItemData.gd" id="1_du50r"]
+
+[resource]
+script = ExtResource("1_du50r")
+display_name = "Diamond"
+icon = ExtResource("1_0hj5i")
+metadata/_custom_type_script = "uid://d2tg8vqxpsp6o"

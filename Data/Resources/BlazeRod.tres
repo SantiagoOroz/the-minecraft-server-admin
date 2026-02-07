@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://calixe8f67ct8"]
+
+[ext_resource type="Texture2D" uid="uid://bcb2d3rf2nvfk" path="res://Sprites/Items/BlazeRod.png" id="1_7hp7w"]
+[ext_resource type="Script" uid="uid://d2tg8vqxpsp6o" path="res://Scripts/ItemData.gd" id="2_o6two"]
+
+[resource]
+script = ExtResource("2_o6two")
+display_name = "BlazeRod"
+icon = ExtResource("1_7hp7w")
+metadata/_custom_type_script = "uid://d2tg8vqxpsp6o"

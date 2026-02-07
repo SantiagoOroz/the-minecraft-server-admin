@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BuildingStage" load_steps=5 format=3 uid="uid://23c78052i2ae"]
+
+[ext_resource type="Resource" uid="uid://bgavbj6n06yu6" path="res://Data/Resources/stick.tres" id="1_8kcww"]
+[ext_resource type="Texture2D" uid="uid://c3o3x6lcrhhkl" path="res://Sprites/Items/Food.png" id="2_8kdrn"]
+[ext_resource type="Resource" uid="uid://dbphm0qc8rim8" path="res://Data/Resources/torch.tres" id="3_ft5wg"]
+[ext_resource type="Script" uid="uid://dq2paxtb5o5dq" path="res://Scripts/BuildingStage.gd" id="4_qhbqs"]
+
+[resource]
+script = ExtResource("4_qhbqs")
+stage_name = "2 Farm"
+icon = ExtResource("2_8kdrn")
+construction_cost = {
+ExtResource("1_8kcww"): 1
+}
+output_item = ExtResource("3_ft5wg")
+output_amount = 2
+metadata/_custom_type_script = "uid://dq2paxtb5o5dq"

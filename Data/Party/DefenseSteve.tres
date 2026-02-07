@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PartyMemberData" load_steps=5 format=3 uid="uid://bkw7b5u0lcbvt"]
+
+[ext_resource type="Script" uid="uid://cnmonhvj8a21" path="res://Scripts/Data/PartyMemberData.gd" id="1_1gvyy"]
+[ext_resource type="Texture2D" uid="uid://ls746kung532" path="res://Sprites/Items/ironingot.png" id="1_fxved"]
+[ext_resource type="Texture2D" uid="uid://cqy44rkmanhts" path="res://Sprites/faces/00109.png" id="2_78ryh"]
+[ext_resource type="Resource" uid="uid://bgavbj6n06yu6" path="res://Data/Resources/stick.tres" id="3_xitc2"]
+
+[resource]
+script = ExtResource("1_1gvyy")
+member_name = "Adriel"
+role_description = "Defender"
+face_icon = ExtResource("2_78ryh")
+equipment_icons = Array[Texture2D]([ExtResource("1_fxved")])
+hire_cost = {
+ExtResource("3_xitc2"): 1
+}
+defense_bonus = 5.0
+metadata/_custom_type_script = "uid://cnmonhvj8a21"

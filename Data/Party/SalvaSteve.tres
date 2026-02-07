@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PartyMemberData" load_steps=5 format=3 uid="uid://blp0nlnp1ncgc"]
+
+[ext_resource type="Script" uid="uid://cnmonhvj8a21" path="res://Scripts/Data/PartyMemberData.gd" id="1_4s27j"]
+[ext_resource type="Texture2D" uid="uid://bnbpql4klouow" path="res://Sprites/Items/leather.png" id="1_y6n4j"]
+[ext_resource type="Texture2D" uid="uid://cqy44rkmanhts" path="res://Sprites/faces/00109.png" id="2_22bdg"]
+[ext_resource type="Resource" uid="uid://tuoqv73ebnhj" path="res://Data/Resources/leather.tres" id="3_du7gn"]
+
+[resource]
+script = ExtResource("1_4s27j")
+member_name = "Medico"
+role_description = "Hurry"
+face_icon = ExtResource("2_22bdg")
+equipment_icons = Array[Texture2D]([ExtResource("1_y6n4j")])
+hire_cost = {
+ExtResource("3_du7gn"): 1
+}
+death_save_chance = 0.75
+metadata/_custom_type_script = "uid://cnmonhvj8a21"

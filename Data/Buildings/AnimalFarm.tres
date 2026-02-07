@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BuildingData" load_steps=5 format=3 uid="uid://cdvihisl7kq27"]
+
+[ext_resource type="Script" uid="uid://bkrcwkmsou7fg" path="res://Scripts/BuildingData.gd" id="1_lp1il"]
+[ext_resource type="Script" uid="uid://dq2paxtb5o5dq" path="res://Scripts/BuildingStage.gd" id="2_scoer"]
+[ext_resource type="Resource" uid="uid://c0qrun86t0oqv" path="res://Data/Buildings/AnimalFarm1.tres" id="3_scoer"]
+[ext_resource type="Resource" uid="uid://23c78052i2ae" path="res://Data/Buildings/AnimalFarm2.tres" id="4_gvkrn"]
+
+[resource]
+script = ExtResource("1_lp1il")
+id = "311"
+stages = Array[ExtResource("2_scoer")]([ExtResource("3_scoer"), ExtResource("4_gvkrn")])
+metadata/_custom_type_script = "uid://bkrcwkmsou7fg"

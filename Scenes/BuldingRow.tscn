@@ -1,0 +1,66 @@
+[gd_scene load_steps=4 format=3 uid="uid://b146t7se7si2d"]
+
+[ext_resource type="Texture2D" uid="uid://c3o3x6lcrhhkl" path="res://Sprites/Items/Food.png" id="1_7fpj0"]
+[ext_resource type="Script" uid="uid://b33rgpkl5qrh1" path="res://Scenes/BuildingRow.gd" id="1_rje7d"]
+[ext_resource type="Texture2D" uid="uid://domoot2j6astp" path="res://Sprites/Items/torch2.png" id="2_u3tt7"]
+
+[node name="BuldingRow" type="PanelContainer"]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_rje7d")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("1_7fpj0")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Info" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="NameLabel" type="Label" parent="HBoxContainer/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Horno de piedra"
+
+[node name="Output" type="HBoxContainer" parent="HBoxContainer/Info"]
+layout_mode = 2
+
+[node name="imgproduction" type="TextureRect" parent="HBoxContainer/Info/Output"]
+visible = false
+layout_mode = 2
+texture = ExtResource("2_u3tt7")
+expand_mode = 2
+
+[node name="OutputLabel" type="Label" parent="HBoxContainer/Info/Output"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "5/seg"
+
+[node name="TimerBar" type="ProgressBar" parent="HBoxContainer/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CostContainer" type="HBoxContainer" parent="HBoxContainer/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="UpgradeButton" type="Button" parent="HBoxContainer/VBoxContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+text = "Gather"
+
+[connection signal="pressed" from="HBoxContainer/VBoxContainer2/UpgradeButton" to="." method="_on_upgrade_button_pressed"]

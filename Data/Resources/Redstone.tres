@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://bimmfvfiub1pa"]
+
+[ext_resource type="Texture2D" uid="uid://dncudwgu2i2xn" path="res://Sprites/Items/RedstoneDust.png" id="1_aj6gv"]
+[ext_resource type="Script" uid="uid://d2tg8vqxpsp6o" path="res://Scripts/ItemData.gd" id="2_wqql0"]
+
+[resource]
+script = ExtResource("2_wqql0")
+display_name = "Redstone"
+icon = ExtResource("1_aj6gv")
+metadata/_custom_type_script = "uid://d2tg8vqxpsp6o"

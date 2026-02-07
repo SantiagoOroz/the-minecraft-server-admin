@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="StructureData" load_steps=8 format=3 uid="uid://dfhcwrrnamd6m"]
+
+[ext_resource type="Script" uid="uid://d2tg8vqxpsp6o" path="res://Scripts/ItemData.gd" id="1_p6nx6"]
+[ext_resource type="Script" uid="uid://dyfmkwxdrx863" path="res://Scripts/StructureData.gd" id="2_p4igw"]
+[ext_resource type="Resource" uid="uid://o6jrvgafgfqy" path="res://Data/Resources/IronIngot.tres" id="2_rov3l"]
+[ext_resource type="Resource" uid="uid://bxv1vkacxwa3y" path="res://Data/Resources/stone.tres" id="3_intkq"]
+[ext_resource type="Resource" uid="uid://bimmfvfiub1pa" path="res://Data/Resources/Redstone.tres" id="4_p8h0g"]
+[ext_resource type="Resource" uid="uid://dgcix8qmcb4m1" path="res://Data/Resources/coal.tres" id="5_plg6e"]
+[ext_resource type="Texture2D" uid="uid://xnmwpbqwxo0y" path="res://Data/Structures/Gemini_Generated_Image_br4q59br4q59br4q.png" id="7_kk4tu"]
+
+[resource]
+script = ExtResource("2_p4igw")
+structure_name = "Vein"
+structure_image = ExtResource("7_kk4tu")
+max_health = 11
+loot_table = Array[ExtResource("1_p6nx6")]([ExtResource("2_rov3l"), ExtResource("3_intkq"), ExtResource("4_p8h0g"), ExtResource("5_plg6e")])
+total_resource_pool = 10
+hazard_dps = 10.0
+metadata/_custom_type_script = "uid://dyfmkwxdrx863"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://co4rtjlmekjfe"]
+
+[ext_resource type="Texture2D" uid="uid://b1prt0x7hr8yr" path="res://Sprites/Items/oaklog.png" id="1_eml40"]
+[ext_resource type="Script" uid="uid://d2tg8vqxpsp6o" path="res://Scripts/ItemData.gd" id="2_oipia"]
+
+[resource]
+script = ExtResource("2_oipia")
+display_name = "Wood"
+icon = ExtResource("1_eml40")
+amount = 0
+rate = 0
+crafting_recipe = {}
+craft_output_amount = 1
+metadata/_custom_type_script = "uid://d2tg8vqxpsp6o"

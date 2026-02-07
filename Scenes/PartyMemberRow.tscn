@@ -1,0 +1,103 @@
+[gd_scene load_steps=6 format=3 uid="uid://y0xstrwwmio4"]
+
+[ext_resource type="Texture2D" uid="uid://cqy44rkmanhts" path="res://Sprites/faces/00109.png" id="1_4qj75"]
+[ext_resource type="Script" uid="uid://bkqje1nb8sfq2" path="res://Scripts/PartyMemberRow.gd" id="1_c00ys"]
+[ext_resource type="Texture2D" uid="uid://domoot2j6astp" path="res://Sprites/Items/torch2.png" id="2_8bs35"]
+[ext_resource type="Texture2D" uid="uid://4ddlv8yv8pel" path="res://Sprites/UIStyle/lock.png" id="2_ctt75"]
+[ext_resource type="Texture2D" uid="uid://d5rxwh8f6a7k" path="res://Sprites/UIStyle/hand.png" id="3_ctt75"]
+
+[node name="PlayerContainer" type="PanelContainer"]
+offset_right = 40.0
+offset_bottom = 40.0
+size_flags_horizontal = 3
+script = ExtResource("1_c00ys")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="FaceIcon" type="TextureRect" parent="HBoxContainer"]
+unique_name_in_owner = true
+modulate = Color(0.42482373, 0.42482373, 0.42482373, 1)
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("1_4qj75")
+expand_mode = 2
+
+[node name="Lock" type="TextureRect" parent="HBoxContainer/FaceIcon"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -52.0
+offset_top = -52.0
+offset_right = 52.0
+offset_bottom = 52.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_ctt75")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="Info" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="NameLabel" type="Label" parent="HBoxContainer/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "xXxStevexXx"
+
+[node name="RoleLabel" type="Label" parent="HBoxContainer/Info"]
+layout_mode = 2
+text = "Warrior kamizaze"
+
+[node name="StatsLabel" type="Label" parent="HBoxContainer/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+10 damage/sec"
+
+[node name="EquipContainer" type="HBoxContainer" parent="HBoxContainer/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="EquipmentLabel" type="Label" parent="HBoxContainer/Info/EquipContainer"]
+layout_mode = 2
+text = "Equipment:"
+
+[node name="EquipmentIcon" type="TextureRect" parent="HBoxContainer/Info/EquipContainer"]
+layout_mode = 2
+texture = ExtResource("3_ctt75")
+expand_mode = 2
+
+[node name="Salary" type="HBoxContainer" parent="HBoxContainer/Info"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="HBoxContainer/Info/Salary"]
+layout_mode = 2
+text = "Salary  p/day"
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Info/Salary"]
+layout_mode = 2
+texture = ExtResource("2_8bs35")
+expand_mode = 2
+
+[node name="Label3" type="Label" parent="HBoxContainer/Info/Salary"]
+layout_mode = 2
+text = "x19"
+
+[node name="HireButton" type="Button" parent="HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+text = "Hire
+"
+
+[node name="CostContainer" type="VBoxContainer" parent="HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[connection signal="pressed" from="HBoxContainer/HireButton" to="." method="_on_hire_button_pressed"]

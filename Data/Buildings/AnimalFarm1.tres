@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BuildingStage" load_steps=5 format=3 uid="uid://c0qrun86t0oqv"]
+
+[ext_resource type="Resource" uid="uid://co4rtjlmekjfe" path="res://Data/Resources/wood.tres" id="1_8cnv0"]
+[ext_resource type="Script" uid="uid://dq2paxtb5o5dq" path="res://Scripts/BuildingStage.gd" id="1_kaaac"]
+[ext_resource type="Texture2D" uid="uid://iwfa5y8rc43d" path="res://Sprites/Building images/FarmAnimal.png" id="2_j8lwv"]
+[ext_resource type="Resource" uid="uid://dbphm0qc8rim8" path="res://Data/Resources/torch.tres" id="3_2ucic"]
+
+[resource]
+script = ExtResource("1_kaaac")
+icon = ExtResource("2_j8lwv")
+construction_cost = {
+ExtResource("1_8cnv0"): 1
+}
+output_item = ExtResource("3_2ucic")
+metadata/_custom_type_script = "uid://dq2paxtb5o5dq"

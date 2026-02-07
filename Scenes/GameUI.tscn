@@ -1,0 +1,271 @@
+[gd_scene load_steps=29 format=3 uid="uid://bpei83xi1e2nm"]
+
+[ext_resource type="Script" uid="uid://dn6loriihf2ym" path="res://Scripts/GameUI.gd" id="1_8oijl"]
+[ext_resource type="PackedScene" uid="uid://c2cj2jy2cfu6d" path="res://Scenes/resource_row.tscn" id="2_4ed32"]
+[ext_resource type="PackedScene" uid="uid://dsrfymsijiel6" path="res://Scenes/ExpeditionSlot.tscn" id="2_8oijl"]
+[ext_resource type="Script" uid="uid://d2tg8vqxpsp6o" path="res://Scripts/ItemData.gd" id="3_us4cf"]
+[ext_resource type="Resource" uid="uid://co4rtjlmekjfe" path="res://Data/Resources/wood.tres" id="4_qecx7"]
+[ext_resource type="Resource" uid="uid://bgavbj6n06yu6" path="res://Data/Resources/stick.tres" id="5_0hwcy"]
+[ext_resource type="Resource" uid="uid://bxv1vkacxwa3y" path="res://Data/Resources/stone.tres" id="6_eh46d"]
+[ext_resource type="Resource" uid="uid://tuoqv73ebnhj" path="res://Data/Resources/leather.tres" id="7_5s36o"]
+[ext_resource type="Resource" uid="uid://dgcix8qmcb4m1" path="res://Data/Resources/coal.tres" id="8_y2kyv"]
+[ext_resource type="Resource" uid="uid://wfh5ldgpkl7i" path="res://Data/Structures/BonusChest.tres" id="9_7ifpd"]
+[ext_resource type="Resource" uid="uid://dbphm0qc8rim8" path="res://Data/Resources/torch.tres" id="10_0hwcy"]
+[ext_resource type="PackedScene" uid="uid://cywfbmt88s8x1" path="res://Scenes/SkelButton.tscn" id="10_hyinc"]
+[ext_resource type="Script" uid="uid://dyfmkwxdrx863" path="res://Scripts/StructureData.gd" id="10_qecx7"]
+[ext_resource type="Texture2D" uid="uid://dol06llltjnm5" path="res://Sprites/UIStyle/withouttitleinventorybackground.png" id="11_j2gl1"]
+[ext_resource type="Resource" uid="uid://8vi2gqo7qs1y" path="res://Data/Structures/ThePlains.tres" id="12_0hwcy"]
+[ext_resource type="PackedScene" uid="uid://b146t7se7si2d" path="res://Scenes/BuldingRow.tscn" id="14_eh46d"]
+[ext_resource type="Resource" uid="uid://bhxxlv4x6e7f8" path="res://Data/Structures/Cave.tres" id="14_y2kyv"]
+[ext_resource type="Resource" uid="uid://p5en4wapeo1i" path="res://Data/Structures/Swamp.tres" id="15_7ifpd"]
+[ext_resource type="Script" uid="uid://bkrcwkmsou7fg" path="res://Scripts/BuildingData.gd" id="16_hyinc"]
+[ext_resource type="PackedScene" uid="uid://y0xstrwwmio4" path="res://Scenes/PartyMemberRow.tscn" id="17_5s36o"]
+[ext_resource type="Resource" uid="uid://cdvihisl7kq27" path="res://Data/Buildings/AnimalFarm.tres" id="17_j2gl1"]
+[ext_resource type="Script" uid="uid://cnmonhvj8a21" path="res://Scripts/Data/PartyMemberData.gd" id="19_pscy6"]
+[ext_resource type="Resource" uid="uid://dkuwdcrx6um6" path="res://Data/Party/MinerSteve.tres" id="20_swsqv"]
+[ext_resource type="Resource" uid="uid://bkw7b5u0lcbvt" path="res://Data/Party/DefenseSteve.tres" id="21_te0py"]
+[ext_resource type="Resource" uid="uid://churljqolguoc" path="res://Data/Party/DobleLootSteve.tres" id="22_b5gsg"]
+[ext_resource type="Script" uid="uid://dkwa1k3yy0poc" path="res://Scripts/System/GameClock.gd" id="22_ercwk"]
+[ext_resource type="Resource" uid="uid://blp0nlnp1ncgc" path="res://Data/Party/SalvaSteve.tres" id="23_1ur5j"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m61ox"]
+bg_color = Color(0.796078, 0.0666667, 0.0784314, 1)
+
+[node name="GameUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8oijl")
+resource_row_scene = ExtResource("2_4ed32")
+slot_scene = ExtResource("2_8oijl")
+game_items = Array[ExtResource("3_us4cf")]([ExtResource("4_qecx7"), ExtResource("5_0hwcy"), ExtResource("6_eh46d"), ExtResource("7_5s36o"), ExtResource("8_y2kyv"), ExtResource("10_0hwcy")])
+available_structures = Array[ExtResource("10_qecx7")]([ExtResource("9_7ifpd"), ExtResource("12_0hwcy"), ExtResource("14_y2kyv"), ExtResource("15_7ifpd")])
+starting_structure = ExtResource("9_7ifpd")
+building_list = Array[ExtResource("16_hyinc")]([ExtResource("17_j2gl1")])
+building_row_scene = ExtResource("14_eh46d")
+party_members_list = Array[ExtResource("19_pscy6")]([ExtResource("20_swsqv"), ExtResource("21_te0py"), ExtResource("22_b5gsg"), ExtResource("23_1ur5j")])
+party_row_scene = ExtResource("17_5s36o")
+
+[node name="MainLayout" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="UpperColumns" type="HBoxContainer" parent="MainLayout"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="OperationsPanel" type="PanelContainer" parent="MainLayout/UpperColumns"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="OperationsContent" type="VBoxContainer" parent="MainLayout/UpperColumns/OperationsPanel"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="MainLayout/UpperColumns/OperationsPanel/OperationsContent"]
+layout_mode = 2
+text = "OPERATIONS"
+
+[node name="Tabs" type="TabContainer" parent="MainLayout/UpperColumns/OperationsPanel/OperationsContent"]
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 0
+
+[node name="Resources" type="ScrollContainer" parent="MainLayout/UpperColumns/OperationsPanel/OperationsContent/Tabs"]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="ResourceList" type="VBoxContainer" parent="MainLayout/UpperColumns/OperationsPanel/OperationsContent/Tabs/Resources"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="WorldPanel" type="PanelContainer" parent="MainLayout/UpperColumns"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="WorldContent" type="VBoxContainer" parent="MainLayout/UpperColumns/WorldPanel"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="MainLayout/UpperColumns/WorldPanel/WorldContent"]
+layout_mode = 2
+text = "WORLD OVERVIEW"
+
+[node name="LocationNameLabel" type="Label" parent="MainLayout/UpperColumns/WorldPanel/WorldContent"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Empty"
+
+[node name="ViewportBox" type="PanelContainer" parent="MainLayout/UpperColumns/WorldPanel/WorldContent"]
+layout_mode = 2
+
+[node name="LocationImage" type="TextureRect" parent="MainLayout/UpperColumns/WorldPanel/WorldContent/ViewportBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StructureHealthBar" type="ProgressBar" parent="MainLayout/UpperColumns/WorldPanel/WorldContent"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_m61ox")
+
+[node name="DurabilityBar" type="ProgressBar" parent="MainLayout/UpperColumns/WorldPanel/WorldContent"]
+unique_name_in_owner = true
+self_modulate = Color(0.0470588, 0.858824, 1, 1)
+layout_mode = 2
+
+[node name="ActionButtonsArea" type="HBoxContainer" parent="MainLayout/UpperColumns/WorldPanel/WorldContent"]
+layout_mode = 2
+
+[node name="Btn_Loot" parent="MainLayout/UpperColumns/WorldPanel/WorldContent/ActionButtonsArea" instance=ExtResource("10_hyinc")]
+unique_name_in_owner = true
+modulate = Color(1, 0, 0.141176, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+title_text = "Mine"
+cooldown_time = 0.0
+
+[node name="Btn_Flee" parent="MainLayout/UpperColumns/WorldPanel/WorldContent/ActionButtonsArea" instance=ExtResource("10_hyinc")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+title_text = "FLEE"
+
+[node name="Panel" type="Panel" parent="MainLayout/UpperColumns/WorldPanel/WorldContent"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="inventoryimage" type="TextureRect" parent="MainLayout/UpperColumns/WorldPanel/WorldContent/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("11_j2gl1")
+expand_mode = 2
+
+[node name="titinv" type="Label" parent="MainLayout/UpperColumns/WorldPanel/WorldContent/Panel/inventoryimage"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 14.0
+offset_top = 1.0
+offset_right = 89.0
+offset_bottom = 24.0
+text = "Inventory"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MainLayout/UpperColumns/WorldPanel/WorldContent/Panel/inventoryimage"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.034
+anchor_top = 0.22
+anchor_right = 0.75
+anchor_bottom = 0.635
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="InventoryGrid" type="GridContainer" parent="MainLayout/UpperColumns/WorldPanel/WorldContent/Panel/inventoryimage/ScrollContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 5
+
+[node name="GameLog" type="RichTextLabel" parent="MainLayout/UpperColumns/WorldPanel/WorldContent"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_vertical = 3
+text = ">> Steve01 harvested 64 Wheat.
+>> Autofiatic_crafter produced 16 Bread
+>> Iron Golen Farm efficiency at 85%.
+"
+
+[node name="RightPanel" type="PanelContainer" parent="MainLayout/UpperColumns"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="InventoryList" type="VBoxContainer" parent="MainLayout/UpperColumns/RightPanel"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="UpgradeHeader" type="Label" parent="MainLayout/UpperColumns/RightPanel/InventoryList"]
+layout_mode = 2
+size_flags_vertical = 1
+text = "UPGRADES"
+
+[node name="TabContainer" type="TabContainer" parent="MainLayout/UpperColumns/RightPanel/InventoryList"]
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 0
+
+[node name="Locations" type="ScrollContainer" parent="MainLayout/UpperColumns/RightPanel/InventoryList/TabContainer"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+metadata/_tab_index = 0
+
+[node name="BuildingsContainer" type="VBoxContainer" parent="MainLayout/UpperColumns/RightPanel/InventoryList/TabContainer/Locations"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Party" type="ScrollContainer" parent="MainLayout/UpperColumns/RightPanel/InventoryList/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="PartyContainer" type="VBoxContainer" parent="MainLayout/UpperColumns/RightPanel/InventoryList/TabContainer/Party"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="FooterPanel" type="PanelContainer" parent="MainLayout"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainLayout/FooterPanel"]
+layout_mode = 2
+
+[node name="TextDay" type="Label" parent="MainLayout/FooterPanel/HBoxContainer"]
+layout_mode = 2
+text = "Day"
+
+[node name="DayLabel" type="Label" parent="MainLayout/FooterPanel/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Day 45"
+horizontal_alignment = 1
+
+[node name="VSeparator" type="VSeparator" parent="MainLayout/FooterPanel/HBoxContainer"]
+modulate = Color(1, 0, 1, 1)
+layout_mode = 2
+
+[node name="Label_Biome" type="Label" parent="MainLayout/FooterPanel/HBoxContainer"]
+layout_mode = 2
+text = "Overworld"
+horizontal_alignment = 1
+
+[node name="VSeparator2" type="VSeparator" parent="MainLayout/FooterPanel/HBoxContainer"]
+modulate = Color(1, 0, 1, 1)
+layout_mode = 2
+
+[node name="PauseButton" type="Button" parent="MainLayout/FooterPanel/HBoxContainer"]
+layout_mode = 2
+text = "Pause"
+
+[node name="GameClock" type="Node" parent="."]
+script = ExtResource("22_ercwk")
+
+[connection signal="action_triggered" from="MainLayout/UpperColumns/WorldPanel/WorldContent/ActionButtonsArea/Btn_Loot" to="." method="_on_btn_loot_action_triggered"]
+[connection signal="pressed" from="MainLayout/UpperColumns/WorldPanel/WorldContent/ActionButtonsArea/Btn_Flee" to="." method="_on_btn_flee_pressed"]

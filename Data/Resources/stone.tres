@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://bxv1vkacxwa3y"]
+
+[ext_resource type="Texture2D" uid="uid://e81dqj0jc8cx" path="res://Sprites/Items/cobblestone.png" id="1_6av3l"]
+[ext_resource type="Script" uid="uid://d2tg8vqxpsp6o" path="res://Scripts/ItemData.gd" id="2_v5pv7"]
+
+[resource]
+script = ExtResource("2_v5pv7")
+display_name = "Stones"
+icon = ExtResource("1_6av3l")
+amount = 0
+rate = 0
+metadata/_custom_type_script = "uid://d2tg8vqxpsp6o"

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://o6jrvgafgfqy"]
+
+[ext_resource type="Texture2D" uid="uid://ls746kung532" path="res://Sprites/Items/ironingot.png" id="1_0ym2u"]
+[ext_resource type="Script" uid="uid://d2tg8vqxpsp6o" path="res://Scripts/ItemData.gd" id="1_26f0h"]
+
+[resource]
+script = ExtResource("1_26f0h")
+display_name = "Iron Ingot"
+icon = ExtResource("1_0ym2u")
+metadata/_custom_type_script = "uid://d2tg8vqxpsp6o"

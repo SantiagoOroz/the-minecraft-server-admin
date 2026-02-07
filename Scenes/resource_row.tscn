@@ -1,0 +1,101 @@
+[gd_scene load_steps=9 format=3 uid="uid://c2cj2jy2cfu6d"]
+
+[ext_resource type="Script" uid="uid://2otgjv7j5edn" path="res://Scripts/ResourceRow.gd" id="1_6hjpm"]
+[ext_resource type="Texture2D" uid="uid://xwjnr1jn3wi8" path="res://icon.svg" id="2_snt0p"]
+[ext_resource type="Texture2D" uid="uid://d2mpe4w2bkudi" path="res://Sprites/UIStyle/crafthud.jpg" id="3_xbpen"]
+[ext_resource type="Texture2D" uid="uid://cabga5m1wap1l" path="res://Sprites/UIStyle/crafthudblack.jpg" id="4_v0rco"]
+[ext_resource type="Texture2D" uid="uid://xbjc2wvdk3v" path="res://Sprites/UIStyle/caftedglow.png" id="5_2v65q"]
+[ext_resource type="Script" uid="uid://dn1oy6k081t1" path="res://Scenes/craftoptiontexture_button.gd" id="6_477wp"]
+[ext_resource type="Texture2D" uid="uid://dvgc20c2amhg7" path="res://Sprites/UIStyle/crafthudblackglow.jpg" id="7_50k0h"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7dise"]
+font_color = Color(0.333333, 1, 0.333333, 1)
+
+[node name="ResourceRow" type="PanelContainer"]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_6hjpm")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("2_snt0p")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Resource Name"
+
+[node name="AmountLabel" type="Label" parent="VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+
+[node name="RateLabel" type="Label" parent="VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "(+0/s)"
+label_settings = SubResource("LabelSettings_7dise")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="VSeparator" type="VSeparator" parent="VBoxContainer/HBoxContainer"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CrafteableMenuButton" type="TextureButton" parent="VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+toggle_mode = true
+texture_normal = ExtResource("4_v0rco")
+texture_pressed = ExtResource("3_xbpen")
+texture_hover = ExtResource("7_50k0h")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("6_477wp")
+texture_hover_on = ExtResource("5_2v65q")
+
+[node name="VSeparator2" type="VSeparator" parent="VBoxContainer/HBoxContainer"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
+[node name="CraftingContainer" type="HBoxContainer" parent="VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="IngredientGrid" type="GridContainer" parent="VBoxContainer/CraftingContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CraftSlider" type="HSlider" parent="VBoxContainer/CraftingContainer"]
+unique_name_in_owner = true
+modulate = Color(0.183297, 0.563954, 0.410385, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+
+[node name="PredictionLabel" type="Label" parent="VBoxContainer/CraftingContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(6.8345666e-06, 0.7738233, 1.540184e-06, 1)
+text = "+0"
+
+[node name="CraftButton" type="Button" parent="VBoxContainer/CraftingContainer"]
+unique_name_in_owner = true
+modulate = Color(0.77003163, 0.4848612, 0.33325526, 1)
+layout_mode = 2
+text = "Craft"
+
+[connection signal="toggled" from="VBoxContainer/HBoxContainer/CrafteableMenuButton" to="." method="_on_crafteable_menu_toggled"]

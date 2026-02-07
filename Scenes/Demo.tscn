@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://lohhmwq7u3xf"]
+
+[ext_resource type="PackedScene" uid="uid://dduygv4fgorfn" path="res://Scenes/fondo.tscn" id="1_0jree"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="TextureRect" parent="." instance=ExtResource("1_0jree")]

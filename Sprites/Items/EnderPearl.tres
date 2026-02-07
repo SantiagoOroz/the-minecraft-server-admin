@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://biyievw3snwq"]
+
+[ext_resource type="Script" uid="uid://d2tg8vqxpsp6o" path="res://Scripts/ItemData.gd" id="1_3672v"]
+[ext_resource type="Texture2D" uid="uid://b8vug8fh7yu8g" path="res://Sprites/Items/EnderPearl.png" id="1_t03ri"]
+
+[resource]
+script = ExtResource("1_3672v")
+display_name = "Ender Pearl"
+icon = ExtResource("1_t03ri")
+metadata/_custom_type_script = "uid://d2tg8vqxpsp6o"

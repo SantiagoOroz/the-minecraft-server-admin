@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://b0tt6ukxyrkey"]
+
+[ext_resource type="Script" uid="uid://d2tg8vqxpsp6o" path="res://Scripts/ItemData.gd" id="1_cnn2x"]
+[ext_resource type="Texture2D" uid="uid://2amg5whvdt0h" path="res://Sprites/Items/obsidian.png" id="1_kt7bd"]
+
+[resource]
+script = ExtResource("1_cnn2x")
+display_name = "Obsidian"
+icon = ExtResource("1_kt7bd")
+metadata/_custom_type_script = "uid://d2tg8vqxpsp6o"
