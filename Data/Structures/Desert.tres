@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StructureData" load_steps=5 format=3]
+
+[ext_resource type="Script" uid="uid://d2tg8vqxpsp6o" path="res://Scripts/ItemData.gd" id="1_item_script"]
+[ext_resource type="Script" uid="uid://dyfmkwxdrx863" path="res://Scripts/StructureData.gd" id="2_struct_script"]
+[ext_resource type="Resource" path="res://Data/Resources/Sand.tres" id="3_sand"]
+[ext_resource type="Resource" path="res://Data/Resources/Cactus.tres" id="4_cactus"]
+
+[resource]
+script = ExtResource("2_struct_script")
+structure_name = "Desert"
+max_health = 15
+loot_table = Array[ExtResource("1_item_script")]([ExtResource("3_sand"), ExtResource("4_cactus")])
+total_resource_pool = 30
+hazard_dps = 5.0

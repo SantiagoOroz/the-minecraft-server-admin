@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StructureData" load_steps=5 format=3]
+
+[ext_resource type="Script" uid="uid://d2tg8vqxpsp6o" path="res://Scripts/ItemData.gd" id="1_item_script"]
+[ext_resource type="Script" uid="uid://dyfmkwxdrx863" path="res://Scripts/StructureData.gd" id="2_struct_script"]
+[ext_resource type="Resource" path="res://Data/Resources/EndStone.tres" id="3_stone"]
+[ext_resource type="Resource" path="res://Data/Resources/ChorusFruit.tres" id="4_fruit"]
+
+[resource]
+script = ExtResource("2_struct_script")
+structure_name = "End Highlands"
+max_health = 100
+loot_table = Array[ExtResource("1_item_script")]([ExtResource("3_stone"), ExtResource("4_fruit")])
+total_resource_pool = 50
+hazard_dps = 25.0

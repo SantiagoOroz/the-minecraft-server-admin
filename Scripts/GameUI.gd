@@ -63,6 +63,13 @@ var total_party_save: float = 0.0 # Chance de salvarse
 var _passive_dmg_accumulator: float = 0.0
 
 func _ready():
+	# --- DYNAMIC RESOURCE LOADING ---
+	# Load all resources from Data folders to ensure new content appears without manual assignment
+	_merge_resources(game_items, _load_resources_from_dir("res://Data/Resources"))
+	_merge_resources(available_structures, _load_resources_from_dir("res://Data/Structures"))
+	_merge_resources(building_list, _load_resources_from_dir("res://Data/Buildings"))
+	_merge_resources(party_members_list, _load_resources_from_dir("res://Data/Party"))
+
 	# 1. Inicializar UI Global (Lista de Recursos)
 	# Generamos una fila por cada item definido en game_items.
 	# La fila se encargará de mostrar el crafteo si el item tiene receta.
@@ -343,3 +350,34 @@ func attempt_death_or_save():
 	else:
 		# Muerte normal
 		die_expedition()
+
+# ===================================================================
+#      DYNAMIC RESOURCE LOADING HELPERS
+# ===================================================================
+
+func _load_resources_from_dir(path: String) -> Array:
+	var res_array = []
+	var dir = DirAccess.open(path)
+	if dir:
+		dir.list_dir_begin()
+		var file_name = dir.get_next()
+		while file_name != "":
+			if not dir.current_is_dir():
+				# Check for .tres (and .remap for exported builds)
+				if file_name.ends_with(".tres") or file_name.ends_with(".remap"):
+					var clean_name = file_name.replace(".remap", "")
+					var full_path = path + "/" + clean_name
+					
+					# Prevent loading self if mistakenly scanning self (unlikely here but good practice)
+					# Also, avoid loading validation/temp files if any. 
+					
+					var res = load(full_path)
+					if res:
+						res_array.append(res)
+			file_name = dir.get_next()
+	return res_array
+
+func _merge_resources(target_array: Array, new_resources: Array):
+	for res in new_resources:
+		if not target_array.has(res):
+			target_array.append(res)

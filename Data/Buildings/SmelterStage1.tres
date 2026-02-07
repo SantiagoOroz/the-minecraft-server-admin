@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BuildingStage" load_steps=6 format=3]
+
+[ext_resource type="Script" uid="uid://dq2paxtb5o5dq" path="res://Scripts/BuildingStage.gd" id="1_stage_script"]
+[ext_resource type="Resource" path="res://Data/Resources/stone.tres" id="2_stone"]
+[ext_resource type="Resource" path="res://Data/Resources/IronIngot.tres" id="3_iron"]
+[ext_resource type="Texture2D" path="res://Sprites/Items/ironingot.png" id="5_icon"]
+
+[resource]
+script = ExtResource("1_stage_script")
+stage_name = "Smelter"
+icon = ExtResource("5_icon")
+construction_cost = {
+ExtResource("2_stone"): 200,
+ExtResource("3_iron"): 20
+}
+output_item = ExtResource("3_iron")
+output_amount = 1
+production_interval = 2.0
