@@ -1,15 +1,18 @@
-[gd_resource type="Resource" script_class="BiomeData" load_steps=6 format=3]
+[gd_resource type="Resource" script_class="BiomeData" load_steps=7 format=3]
 
-[ext_resource type="Script" uid="uid://d2tg8vqxpsp6o" path="res://Scripts/ItemData.gd" id="1_item_script"]
-[ext_resource type="Script" uid="uid://ejpq2x5b584f" path="res://Scripts/BiomeData.gd" id="2_struct_script"]
-[ext_resource type="Resource" path="res://Data/Resources/Netherrack.tres" id="3_rack"]
-[ext_resource type="Resource" path="res://Data/Resources/GoldIngot.tres" id="4_gold"]
-[ext_resource type="Resource" path="res://Data/Resources/NetheriteScrap.tres" id="5_scrap"]
+[ext_resource type="Resource" path="res://Data/Resources/Netherrack.tres" id="1_item"]
+[ext_resource type="Resource" path="res://Data/Resources/GoldIngot.tres" id="2_item"]
+[ext_resource type="Resource" path="res://Data/Resources/RottenFlesh.tres" id="3_item"]
+[ext_resource type="Resource" path="res://Data/Resources/MagmaCream.tres" id="4_item"]
+[ext_resource type="Script" uid="uid://ejpq2x5b584f" path="res://Scripts/BiomeData.gd" id="resource_script"]
+[ext_resource type="Texture2D" path="res://Sprites/ImgStructures/NetherWastes.png" id="biome_icon"]
+
 
 [resource]
-script = ExtResource("2_struct_script")
-biome_name = "Nether Wastes"
-max_health = 200
-loot_table = Array[ExtResource("1_item_script")]([ExtResource("3_rack"), ExtResource("4_gold"), ExtResource("5_scrap")])
-total_resource_pool = 100
-hazard_dps = 20.0
+script = ExtResource("resource_script")
+biome_name = "NetherWastes"
+biome_image = ExtResource("biome_icon")
+max_health = 150
+loot_table = Array[Resource]([ExtResource("1_item"), ExtResource("2_item"), ExtResource("3_item"), ExtResource("4_item")])
+total_resource_pool = 80
+hazard_dps = 5

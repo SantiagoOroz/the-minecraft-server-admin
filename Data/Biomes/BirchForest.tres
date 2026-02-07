@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BiomeData" load_steps=5 format=3]
+
+[ext_resource type="Resource" path="res://Data/Resources/wood.tres" id="1_item"]
+[ext_resource type="Resource" path="res://Data/Resources/stick.tres" id="2_item"]
+[ext_resource type="Script" uid="uid://ejpq2x5b584f" path="res://Scripts/BiomeData.gd" id="resource_script"]
+[ext_resource type="Texture2D" path="res://Sprites/ImgStructures/BirchForest.png" id="biome_icon"]
+
+
+[resource]
+script = ExtResource("resource_script")
+biome_name = "BirchForest"
+biome_image = ExtResource("biome_icon")
+max_health = 25
+loot_table = Array[Resource]([ExtResource("1_item"), ExtResource("2_item")])
+total_resource_pool = 25
+hazard_dps = 1

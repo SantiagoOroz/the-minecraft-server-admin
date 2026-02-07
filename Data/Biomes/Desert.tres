@@ -1,14 +1,17 @@
-[gd_resource type="Resource" script_class="BiomeData" load_steps=5 format=3]
+[gd_resource type="Resource" script_class="BiomeData" load_steps=6 format=3]
 
-[ext_resource type="Script" uid="uid://d2tg8vqxpsp6o" path="res://Scripts/ItemData.gd" id="1_item_script"]
-[ext_resource type="Script" uid="uid://ejpq2x5b584f" path="res://Scripts/BiomeData.gd" id="2_struct_script"]
-[ext_resource type="Resource" path="res://Data/Resources/Sand.tres" id="3_sand"]
-[ext_resource type="Resource" path="res://Data/Resources/Cactus.tres" id="4_cactus"]
+[ext_resource type="Resource" path="res://Data/Resources/Sand.tres" id="1_item"]
+[ext_resource type="Resource" path="res://Data/Resources/Cactus.tres" id="2_item"]
+[ext_resource type="Resource" path="res://Data/Resources/Gunpowder.tres" id="3_item"]
+[ext_resource type="Script" uid="uid://ejpq2x5b584f" path="res://Scripts/BiomeData.gd" id="resource_script"]
+[ext_resource type="Texture2D" path="res://Sprites/ImgStructures/Desert.png" id="biome_icon"]
+
 
 [resource]
-script = ExtResource("2_struct_script")
+script = ExtResource("resource_script")
 biome_name = "Desert"
-max_health = 80
-loot_table = Array[ExtResource("1_item_script")]([ExtResource("3_sand"), ExtResource("4_cactus")])
-total_resource_pool = 40
-hazard_dps = 8.0
+biome_image = ExtResource("biome_icon")
+max_health = 40
+loot_table = Array[Resource]([ExtResource("1_item"), ExtResource("2_item"), ExtResource("3_item")])
+total_resource_pool = 30
+hazard_dps = 2
